@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дхарма Алтая - Центр звука и созидания</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f5f5f0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header { background: linear-gradient(135deg, #2c5f2d 0%, #1a4d1a 100%); color: white; padding: 20px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5em; font-weight: bold; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; transition: opacity 0.3s; }
+        .nav-links a:hover { opacity: 0.8; }
+
+        .hero { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a7c59" width="1200" height="600"/><path fill="%235a9c69" d="M0 400 Q300 350 600 400 T1200 400 V600 H0 Z"/><circle fill="%237bc47f" cx="200" cy="300" r="80"/><circle fill="%237bc47f" cx="800" cy="250" r="100"/></svg>'); background-size: cover; background-position: center; color: white; padding: 150px 0 100px; text-align: center; margin-top: 70px; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        .cta-button { display: inline-block; background: #d4af37; color: #1a4d1a; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1em; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); }
+
+        section { padding: 80px 0; }
+        section:nth-child(even) { background: white; }
+        h2 { font-size: 2.5em; text-align: center; margin-bottom: 50px; color: #2c5f2d; }
+        h3 { font-size: 1.8em; margin-bottom: 20px; color: #2c5f2d; }
+
+        .mission-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .mission-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .mission-card:hover { transform: translateY(-5px); }
+        .mission-card h3 { color: #d4af37; }
+
+        .budget-table { width: 100%; border-collapse: collapse; margin: 30px 0; background: white; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+        .budget-table th { background: #2c5f2d; color: white; padding: 15px; text-align: left; }
+        .budget-table td { padding: 15px; border-bottom: 1px solid #eee; }
+        .budget-table tr:hover { background: #f9f9f9; }
+        .budget-table .total-row { background: #d4af37; color: #1a4d1a; font-weight: bold; font-size: 1.2em; }
+
+        .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .module-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .module-card:hover { transform: translateY(-5px); }
+        .module-image { height: 200px; background: linear-gradient(135deg, #4a7c59 0%, #2c5f2d 100%); display: flex; align-items: center; justify-content: center; font-size: 4em; }
+        .module-content { padding: 25px; }
+        .module-price { font-size: 1.5em; color: #d4af37; font-weight: bold; margin: 15px 0; }
+
+        .participation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .participation-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-left: 5px solid #d4af37; }
+        .participation-card h3 { color: #2c5f2d; margin-bottom: 15px; }
+        .participation-card ul { list-style: none; margin-top: 15px; }
+        .participation-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .participation-card li:before { content: "✓"; position: absolute; left: 0; color: #d4af37; font-weight: bold; }
+
+        .contact-form { max-width: 600px; margin: 40px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #2c5f2d; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #d4af37; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .submit-button { background: #2c5f2d; color: white; padding: 15px 40px; border: none; border-radius: 50px; font-size: 1.1em; cursor: pointer; transition: background 0.3s; width: 100%; }
+        .submit-button:hover { background: #1a4d1a; }
+
+        footer { background: #1a4d1a; color: white; text-align: center; padding: 40px 0; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .nav-links { display: none; } 
+            .budget-table { font-size: 0.85em; }
+            .budget-table th, .budget-table td { padding: 10px; }
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate { animation: fadeInUp 0.8s ease-out; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🎵 Дхарма Алтая</div>
+            <ul class="nav-links">
+                <li><a href="#mission">Миссия</a></li>
+                <li><a href="#modules">Пространство</a></li>
+                <li><a href="#budget">Бюджет</a></li>
+                <li><a href="#participation">Участие</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="animate">Дхарма Алтая</h1>
+            <p class="animate">Центр звука, мудрости и созидания на берегах священной Катуни</p>
+            <a href="#participation" class="cta-button animate">Стать соучредителем</a>
+        </div>
+    </section>
+
+    <section id="mission">
+        <div class="container">
+            <h2>Наша Миссия</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto 40px;">
+                Мы создаём пространство, где древние музыкальные знания и современные технологии служат пробуждению сознания. 
+                Через звук, визуальный образ и практику мы меняем судьбы людей.
+            </p>
+            <div class="mission-content">
+                <div class="mission-card">
+                    <h3>🎼 Студия звука</h3>
+                    <p>Профессиональная звукозапись, обучение древним музыкальным традициям, пространство для практик и медитаций.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>🎬 Анимационная мастерская</h3>
+                    <p>Создание добрых, смысловых мультфильмов для детей и взрослых. Истории, меняющие мировоззрение.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>🏡 Устойчивое сообщество</h3>
+                    <p>Гармоничные модули для жизни и творчества команды и гостей. Природные материалы, акустический комфорт, единение с природой Катуни.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules">
+        <div class="container">
+            <h2>Архитектура Центра</h2>
+            <p style="text-align: center; font-size: 1.1em; max-width: 800px; margin: 0 auto 40px;">
+                Мы начинаем с создания надёжной «Базы» для команды, чтобы затем качественно принимать гостей. 
+                Каждый модуль автономен и экологичен.
+            </p>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-image">🏠</div>
+                    <div class="module-content">
+                        <h3>Командный жилой модуль (База)</h3>
+                        <p>Первый и главный модуль. Пространство для жизни основателя и ключевой команды (3-4 чел.). Включает кухню, спальни, санузел и <strong>рабочую зону для анимации и управления проектом</strong>.</p>
+                        <div class="module-price">1 800 000 ₽</div>
+                        <p><strong>Площадь:</strong> 80 м²</p>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-image">🎧</div>
+                    <div class="module-content">
+                        <h3>Гостевой звукоизолированный домик</h3>
+                        <p>Отдельный модуль для проживания и записи музыки гостей. Профессиональная звукоизоляция позволяет творить в любое время, не мешая другим.</p>
+                        <div class="module-price">950 000 ₽</div>
+                        <p><strong>Площадь:</strong> 35 м²</p>
+                        <p><strong>Количество:</strong> 4 шт.</p>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-image">🎙️</div>
+                    <div class="module-content">
+                        <h3>Профессиональная студия</h3>
+                        <p>Полноценная студия звукозаписи с профессиональным оборудованием, акустической обработкой и пультом сведения.</p>
+                        <div class="module-price">1 800 000 ₽</div>
+                        <p><strong>Площадь:</strong> 60 м²</p>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-image">🧘</div>
+                    <div class="module-content">
+                        <h3>Зал практик (купольный)</h3>
+                        <p>Купольная конструкция для групповых практик, медитаций и звуковых церемоний. Идеальная естественная акустика.</p>
+                        <div class="module-price">1 200 000 ₽</div>
+                        <p><strong>Площадь:</strong> 50 м²</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="budget">
+        <div class="container">
+            <h2>Бюджет Первого Этапа</h2>
+            <p style="text-align: center; font-size: 1.1em; max-width: 800px; margin: 0 auto 40px;">
+                Прозрачная смета. Все средства идут на создание физической инфраструктуры центра.
+            </p>
+            <table class="budget-table">
+                <thead>
+                    <tr>
+                        <th>Статья расходов</th>
+                        <th>Кол-во</th>
+                        <th>Стоимость за ед.</th>
+                        <th>Итого</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Командный жилой модуль (База)</td>
+                        <td>1 шт</td>
+                        <td>1 800 000 ₽</td>
+                        <td>1 800 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Гостевые звукоизолированные домики</td>
+                        <td>4 шт</td>
+                        <td>950 000 ₽</td>
+                        <td>3 800 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Профессиональная студия звукозаписи</td>
+                        <td>1 шт</td>
+                        <td>1 800 000 ₽</td>
+                        <td>1 800 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Зал практик (купольный модуль)</td>
+                        <td>1 шт</td>
+                        <td>1 200 000 ₽</td>
+                        <td>1 200 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ИТОГО модули</strong></td>
+                        <td><strong>7 шт</strong></td>
+                        <td>-</td>
+                        <td><strong>8 600 000 ₽</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Инфраструктура (вода, септик, электричество, дороги)</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>1 500 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Оборудование (звук, ПК для анимации, мебель)</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>1 000 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Земля и юридические вопросы</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>500 000 ₽</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>ОБЩИЙ БЮДЖЕТ ПЕРВОГО ЭТАПА</strong></td>
+                        <td><strong>11 600 000 ₽</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="background: #f0f7f0; padding: 30px; border-radius: 15px; margin-top: 30px; border: 1px solid #2c5f2d;">
+                <h3 style="color: #2c5f2d; margin-bottom: 15px;">💡 Реалистичная стратегия запуска:</h3>
+                <p>Не нужно собирать всю сумму сразу. Мы идём пошагово:</p>
+                <ul style="list-style: none; margin-top: 15px; line-height: 1.8;">
+                    <li><strong>Шаг 1 (Цель: 150 000 ₽):</strong> Сайт, экспедиция на Катунь, бронирование/покупка земли.</li>
+                    <li><strong>Шаг 2 (Цель: 2 500 000 ₽):</strong> Строительство <em>Командного модуля</em> и базовой инфраструктуры (скважина, свет). Команда заезжает и начинает работать.</li>
+                    <li><strong>Шаг 3 (Цель: 4 000 000 ₽):</strong> Строительство 2 гостевых домиков и Студии. Запуск первых платных программ.</li>
+                    <li><strong>Шаг 4:</strong> Достройка оставшихся модулей на доходы от деятельности и гранты.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="participation">
+        <div class="container">
+            <h2>Форматы Участия</h2>
+            <div class="participation-grid">
+                <div class="participation-card">
+                    <h3>💰 Для инвесторов</h3>
+                    <p>Финансовое участие с прозрачной отчётностью.</p>
+                    <ul>
+                        <li>Именное спонсорство модулей</li>
+                        <li>Ежемесячные отчёты о прогрессе</li>
+                        <li>Бессрочное бесплатное проживание (опция)</li>
+                    </ul>
+                </div>
+                <div class="participation-card">
+                    <h3>🤝 Для партнёров</h3>
+                    <p>Профессионалы, готовые внести свой вклад навыками.</p>
+                    <ul>
+                        <li>Музыканты и звукоинженеры</li>
+                        <li>Аниматоры и художники</li>
+                        <li>Обмен навыков на проживание в Командном модуле</li>
+                    </ul>
+                </div>
+                <div class="participation-card">
+                    <h3>🙏 Для единомышленников</h3>
+                    <p>Поддержка проекта регулярными пожертвованиями.</p>
+                    <ul>
+                        <li>Регулярные пожертвования (от 500 ₽/мес)</li>
+                        <li>Доступ к закрытому контенту и онлайн-практикам</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Присоединяйся к Проекту</h2>
+            <p style="text-align: center; font-size: 1.1em; max-width: 700px; margin: 0 auto 40px;">
+                Заполни форму, и мы свяжемся с тобой, чтобы обсудить возможности участия.
+            </p>
+            
+            <!-- Форма подключена к твоему Formspree -->
+            <form class="contact-form" action="https://formspree.io/f/mkodvzza" method="POST">
+                <div class="form-group">
+                    <label for="name">Имя *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="participation">Формат участия *</label>
+                    <select id="participation" name="participation" required>
+                        <option value="">Выберите вариант</option>
+                        <option value="Инвестор">Инвестор</option>
+                        <option value="Партнёр (профессионал)">Партнёр (профессионал)</option>
+                        <option value="Единомышленник">Единомышленник</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" placeholder="Расскажите о себе и как хотите участвовать..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Дхарма Алтая. Центр звука и созидания.</p>
+            <p>Берега реки Катунь, Республика Алтай</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
